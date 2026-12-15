@@ -1,4 +1,3 @@
-import { color } from "framer-motion";
 import html from "../assets/html.png";
 import css from "../assets/CSS3.png";
 import js from "../assets/JavaScript.png";

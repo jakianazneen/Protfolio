@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
 
@@ -37,7 +37,7 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
 
   return (
     <div className="fixed z-50 mt-4 flex w-full justify-center px-3 sm:px-4">
-      <motion.nav
+      <Motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
@@ -45,15 +45,15 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
       >
         <div className="flex w-full items-center justify-between space-x-2 sm:space-x-4 lg:space-x-8">
           {/* Logo */}
-          <motion.a
-            href="/"
+          <Motion.a
+            href="./"
             whileHover={{ scale: 1.05 }}
             className="flex items-center space-x-2"
           >
             <span className={`text-lg font-bold sm:text-xl ${colors.textPrimary}`}>
               Portfolio<span className="text-orange-500">.</span>
             </span>
-          </motion.a>
+          </Motion.a>
 
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center space-x-6">
@@ -64,7 +64,7 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                 onClick={() => handleNavClick(item.name)}
                 className="relative"
               >
-                <motion.span
+                <Motion.span
                   className={`font-medium transition-colors duration-300 ${
                     activeSection === item.name.toLowerCase()
                       ? colors.textActive
@@ -72,10 +72,10 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                   }`}
                 >
                   {item.name}
-                </motion.span>
+                </Motion.span>
 
                 {activeSection === item.name.toLowerCase() && (
-                  <motion.div
+                  <Motion.div
                     layoutId="navbar-indicator"
                     className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-orange-400 to-orange-600 rounded-full"
                   />
@@ -87,7 +87,7 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
           {/* Right Actions */}
           <div className="flex items-center space-x-2">
             {/* Dark mode */}
-            <motion.button
+            <Motion.button
               whileTap={{ scale: 0.9 }}
               onClick={toggleDarkMode}
               className={`p-2 rounded-full ${
@@ -99,10 +99,10 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
               ) : (
                 <Moon className="w-5 h-5 text-gray-700" />
               )}
-            </motion.button>
+            </Motion.button>
 
             {/* Hire Me (Desktop) */}
-            <motion.a
+            <Motion.a
               href="#contact"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -111,12 +111,12 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
               text-white shadow-md hover:shadow-lg"
             >
               Hire Me
-            </motion.a>
+            </Motion.a>
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex lg:hidden items-center px-2">
-            <motion.button
+            <Motion.button
               whileTap={{ scale: 0.9 }}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className={`p-2 rounded-lg ${
@@ -136,14 +136,14 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                   }`}
                 />
               )}
-            </motion.button>
+            </Motion.button>
           </div>
         </div>
 
         {/* Mobile Nav */}
         <AnimatePresence>
           {isMenuOpen && (
-            <motion.div
+            <Motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -162,7 +162,7 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                     onClick={() => handleNavClick(item.name)}
                     className="block"
                   >
-                    <motion.div
+                    <Motion.div
                       whileHover={{ x: 5 }}
                       className={`py-3 px-4 rounded-lg text-center ${
                         activeSection === item.name.toLowerCase()
@@ -181,12 +181,12 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                       >
                         {item.name}
                       </span>
-                    </motion.div>
+                    </Motion.div>
                   </a>
                 ))}
 
                 {/* Hire Me (Mobile) */}
-                <motion.a
+                <Motion.a
                   href="#contact"
                   onClick={() => setIsMenuOpen(false)}
                   whileTap={{ scale: 0.95 }}
@@ -195,12 +195,12 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                   text-white shadow-md"
                 >
                   Hire Me
-                </motion.a>
+                </Motion.a>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.nav>
+      </Motion.nav>
     </div>
   );
 };

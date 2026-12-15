@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
-import AOS from 'aos'
 import Aos from 'aos';
 import 'aos/dist/aos.css'
 import Hero from './components/Hero';

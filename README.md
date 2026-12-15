@@ -1,4 +1,28 @@
-# React + Vite
+# Portfolio
+
+This portfolio is built with React, Vite, and Tailwind CSS.
+
+## GitHub Pages deployment
+
+The repository includes a GitHub Actions workflow that builds the project and
+deploys it to GitHub Pages. In the repository settings, set **Pages > Build and
+deployment > Source** to **GitHub Actions**. Push changes to the `main` branch
+to deploy.
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+## Production build
+
+```bash
+npm run build
+```
+
+## React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

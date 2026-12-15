@@ -1,4 +1,3 @@
-import { section } from "framer-motion/client"
 import contactImg from '../assets/hero.png'
 
 
