@@ -197,7 +197,7 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                   Hire Me
                 </Motion.a>
               </div>
-            </motion.div>
+            </Motion.div>
           )}
         </AnimatePresence>
       </Motion.nav>
